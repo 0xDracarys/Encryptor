@@ -26,10 +26,19 @@ encrypted_data = fernet.encrypt(data)
 # Decrypt the data
 decrypted_data = fernet.decrypt(encrypted_data)
 
-# Print the results
-print(f'Original data: {data}')
-print(f'Encrypted data: {encrypted_data}')
-print(f'Decrypted data: {decrypted_data}')
+# Print the results as a labelled spec sheet
+token = encrypted_data.decode()
+print("ENCRYPTOR")
+print("Fernet  /  PBKDF2-HMAC-SHA256  /  100,000 iterations")
+print("-" * 64)
+print(f"  PLAINTEXT   {data.decode()}")
+chunks = [token[i:i + 32] for i in range(0, len(token), 32)]
+print(f"  CIPHERTEXT  {chunks[0]}")
+for chunk in chunks[1:]:
+    print(f"              {chunk}")
+print(f"  DECRYPTED   {decrypted_data.decode()}")
+print("-" * 64)
+print(f"  ROUND-TRIP  {'OK - decrypted text matches the original' if decrypted_data == data else 'MISMATCH'}")
 
 # Verify that the decrypted data is the same as the original data
 assert decrypted_data == data

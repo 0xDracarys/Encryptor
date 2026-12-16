@@ -1,4 +1,7 @@
 # Encryptor
+
+![Encryptor screenshot](docs/screenshot.png)
+
 This code uses the Fernet module from the cryptography library to encrypt and decrypt data using the AES algorithm.
 
 First, it imports the necessary libraries and generates a random password for the key using the Fernet.generate_key() method.
